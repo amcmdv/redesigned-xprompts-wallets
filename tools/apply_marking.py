@@ -1,0 +1,67 @@
+"""Apply the document marking to every documentation file (POL-001 clause 7, REQ-G02).
+
+The marking text is an interim one pending an owner decision (OD-1). Change MARK/ORG here once
+that is decided, then run this tool.
+
+    python tools/apply_marking.py          # add missing banners; idempotent
+    python tools/apply_marking.py --check  # exit 1 if any documentation file is unmarked
+
+Generated documents (the traceability matrix) get their banner from their generator, which imports BANNERS.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MARK = "DRAFT · UNDER REVIEW"
+ORG = "xPrompts-Wallets research demonstrator · MIT licence (see LICENSE)"
+BANNERS = {
+    ".md": f"> **{MARK}** · {ORG} · Not a production wallet.\n\n",
+    ".feature": f"# {MARK} · {ORG}\n",
+}
+# Directories that are not part of the repository's documentation set.
+SKIPPED_PARTS = {"node_modules", "venv", "build", "dist"}
+
+
+def documentation_files(root: Path = ROOT) -> list[Path]:
+    out = []
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or path.suffix not in BANNERS:
+            continue
+        parts = path.relative_to(root).parts
+        hidden = any(part.startswith(".") and part != ".github" for part in parts)
+        if hidden or SKIPPED_PARTS.intersection(parts) or any(part.endswith(".egg-info") for part in parts):
+            continue
+        out.append(path)
+    return out
+
+
+def is_marked(path: Path) -> bool:
+    text = path.read_text(encoding="utf-8")
+    return bool(text) and MARK in text.splitlines()[0]
+
+
+def mark(text: str, suffix: str) -> str:
+    """Return text with the banner for this file type in front, unless it is already there."""
+    if text and MARK in text.splitlines()[0]:
+        return text
+    return BANNERS[suffix] + text
+
+
+def main(argv: list[str]) -> int:
+    unmarked = [p for p in documentation_files() if not is_marked(p)]
+    if "--check" in argv:
+        for path in unmarked:
+            print("UNMARKED", path.relative_to(ROOT).as_posix())
+        print("marking check:", "PASS" if not unmarked else "FAIL", f"({len(documentation_files())} files)")
+        return 1 if unmarked else 0
+    for path in unmarked:
+        path.write_text(mark(path.read_text(encoding="utf-8"), path.suffix), encoding="utf-8")
+        print("marked", path.relative_to(ROOT).as_posix())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -1,0 +1,4 @@
+# Firmware and tests are text with LF endings on every platform.
+*.s   text eol=lf
+*.ld  text eol=lf
+*.py  text eol=lf

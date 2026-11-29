@@ -1,0 +1,89 @@
+name: ci
+
+# Public edition. Job ids are the check names to require on main: quality, firmware, test, secret-scan.
+# No job has write permissions; no secrets are used; checkout never persists credentials.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are referenced by major version tag (L-09, accepted). Pin to commit SHAs before accepting
+# outside contributions.
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install (hash-checked)
+        run: pip install --require-hashes --no-deps -r requirements/dev.lock
+      - run: ruff check .
+      - run: ruff format --check .
+      - name: Every published file matches the manifest
+        run: sha256sum -c --quiet MANIFEST.sha256
+      - name: Traceability and marking are current
+        run: |
+          python tools/check_traceability.py
+          python tools/apply_marking.py --check
+
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install GNU binutils for Arm
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends binutils-arm-none-eabi
+      - name: Build the demonstrator image (warnings are errors)
+        run: make firmware
+      - name: Production profile is refused (REQ-S01)
+        run: make production-refused
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install GNU binutils for Arm
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends binutils-arm-none-eabi
+      - name: Install (hash-checked)
+        run: pip install --require-hashes --no-deps -r requirements/dev.lock
+      - name: Unit, BDD, adversarial and integration tests in the Cortex-M4 emulator
+        run: pytest
+
+  secret-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"

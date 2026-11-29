@@ -1,0 +1,7 @@
+xPrompts-Wallets
+
+Copyright (c) 2026 Anthony Maregesi Chamba Muganda. Licensed under the MIT License; see LICENSE.
+
+The firmware contains no third-party code. Test and tooling dependencies listed in
+requirements/dev.lock are the property of their authors, used under their own licences, and are not
+redistributed in this repository.

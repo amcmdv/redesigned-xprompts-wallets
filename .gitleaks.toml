@@ -1,0 +1,7 @@
+# Secret-scan configuration for the CI job `secret-scan`. Default rules, no allowlist.
+# Adding an allowlist entry is a policy change under POL-001 and needs code-owner approval.
+
+title = "xprompts-wallets secret scan"
+
+[extend]
+useDefault = true
