@@ -1,4 +1,4 @@
-# DRAFT · UNDER REVIEW · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE)
+# Research Demonstrator : Anthony Maregesi Chamba Muganda · MIT licence (see LICENSE) · Not a production wallet.
 @FEAT-01
 Feature: Donation intake
   A DONATE APDU carrying an amount and a signature is verified, made durable

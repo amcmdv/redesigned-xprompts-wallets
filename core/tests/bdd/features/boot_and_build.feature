@@ -1,4 +1,4 @@
-# DRAFT · UNDER REVIEW · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE)
+# Research Demonstrator : Anthony Maregesi Chamba Muganda · MIT licence (see LICENSE) · Not a production wallet.
 @FEAT-05
 Feature: Boot and build profiles
   Only the demonstrator profile can be built; it boots to an armed main loop.

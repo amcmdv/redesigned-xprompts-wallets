@@ -1,4 +1,4 @@
-# DRAFT · UNDER REVIEW · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE)
+# Research Demonstrator : Anthony Maregesi Chamba Muganda · MIT licence (see LICENSE) · Not a production wallet.
 @FEAT-04
 Feature: NFC transport and main loop
   The interrupt handler only buffers frames; the main loop handles them.

@@ -1,8 +1,8 @@
-> **DRAFT · UNDER REVIEW** · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE) · Not a production wallet.
+> **Research Demonstrator : Anthony Maregesi Chamba Muganda** · MIT licence (see LICENSE) · Not a production wallet.
 
 # About this public edition
 
-**Edition 0.1.0-public.1** of xPrompts-Wallets 0.1.0.
+**Edition 0.1.0-public.2** of xPrompts-Wallets 0.1.0.
 
 This repository is the public edition of a private source repository. It is generated, not edited: the
 maintainer makes and reviews changes in the source repository, then regenerates and republishes this one.

@@ -1,4 +1,4 @@
-> **DRAFT · UNDER REVIEW** · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE) · Not a production wallet.
+> **Research Demonstrator : Anthony Maregesi Chamba Muganda** · MIT licence (see LICENSE) · Not a production wallet.
 
 # POL-001 Change control and release gates (public edition)
 
@@ -11,7 +11,7 @@ also governs records that are not published (see `docs/PUBLICATION.md`).
 2. Every requirement has a BDD scenario. Every feature has an adversarial test. CI fails otherwise.
 3. Nothing is released unless all five gates pass: feature freeze, BDD completion, security validation, adversarial tests, owner approval. Owner approval is a named human decision and cannot be automated.
 4. A requirement that is not built is written as an executable specification that fails strictly, not left out.
-5. Every documentation file carries the document marking on its first line (final text: open decision OD-1).
+5. Every documentation file carries the document marking on its first line (text decided by the owner under OD-1).
 6. This repository is generated from the source repository and is not edited directly. Its firmware must assemble to the same bytes as the reviewed source, and it may contain no reference to a record that is not published.
 
 ## Test mapping

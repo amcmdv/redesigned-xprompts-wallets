@@ -1,4 +1,4 @@
-> **DRAFT · UNDER REVIEW** · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE) · Not a production wallet.
+> **Research Demonstrator : Anthony Maregesi Chamba Muganda** · MIT licence (see LICENSE) · Not a production wallet.
 
 # Architecture
 
@@ -112,4 +112,4 @@ The suite runs the linked image in Unicorn's Cortex-M4 model (`core/tests/emulat
 | No value chain model, capability model, security cards, regulatory catalogue or project board | Scaled to a single-file demonstrator with one maintainer. Add them if the project moves towards a device that holds value. |
 | No `infrastructure/` | Nothing is deployed. |
 | This is a public edition | Generated from a private source repository; see `docs/PUBLICATION.md` for what is withheld and why. |
-| Document marking | Interim marking on every document; the final text is open decision OD-1. |
+| Document marking | The author's marking on every document (decision OD-1, 2026-11-29). |

@@ -1,4 +1,4 @@
-# DRAFT · UNDER REVIEW · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE)
+# Research Demonstrator : Anthony Maregesi Chamba Muganda · MIT licence (see LICENSE) · Not a production wallet.
 @FEAT-02
 Feature: Recognition token
   GET_RECOG returns an NDEF Text record "Thanks: #<id>" for the last

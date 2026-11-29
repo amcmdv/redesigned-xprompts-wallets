@@ -1,7 +1,7 @@
 """Apply the document marking to every documentation file (POL-001 clause 7, REQ-G02).
 
-The marking text is an interim one pending an owner decision (OD-1). Change MARK/ORG here once
-that is decided, then run this tool.
+The marking text was decided by the owner on 2026-11-29 (OD-1). To change it, edit MARK/ORG and add
+the old mark to LEGACY_MARKS, then run this tool: old banners are replaced in place.
 
     python tools/apply_marking.py          # add missing banners; idempotent
     python tools/apply_marking.py --check  # exit 1 if any documentation file is unmarked
@@ -15,12 +15,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARK = "DRAFT · UNDER REVIEW"
-ORG = "xPrompts-Wallets research demonstrator · MIT licence (see LICENSE)"
+MARK = "Research Demonstrator : Anthony Maregesi Chamba Muganda"
+ORG = "MIT licence (see LICENSE)"
 BANNERS = {
     ".md": f"> **{MARK}** · {ORG} · Not a production wallet.\n\n",
-    ".feature": f"# {MARK} · {ORG}\n",
+    ".feature": f"# {MARK} · {ORG} · Not a production wallet.\n",
 }
+# Earlier markings: a first line carrying one of these is replaced, not stacked on.
+LEGACY_MARKS = ("DRAFT · UNDER REVIEW",)
 # Directories that are not part of the repository's documentation set.
 SKIPPED_PARTS = {"node_modules", "venv", "build", "dist"}
 
@@ -45,8 +47,12 @@ def is_marked(path: Path) -> bool:
 
 def mark(text: str, suffix: str) -> str:
     """Return text with the banner for this file type in front, unless it is already there."""
-    if text and MARK in text.splitlines()[0]:
+    first = text.splitlines()[0] if text else ""
+    if MARK in first:
         return text
+    if any(legacy in first for legacy in LEGACY_MARKS):
+        rest = text.split("\n", 1)[1] if "\n" in text else ""
+        return BANNERS[suffix].splitlines()[0] + "\n" + rest
     return BANNERS[suffix] + text
 
 

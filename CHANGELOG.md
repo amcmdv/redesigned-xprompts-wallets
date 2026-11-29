@@ -1,9 +1,14 @@
-> **DRAFT · UNDER REVIEW** · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE) · Not a production wallet.
+> **Research Demonstrator : Anthony Maregesi Chamba Muganda** · MIT licence (see LICENSE) · Not a production wallet.
 
 # Changelog
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 Public editions are numbered `<version>-public.<n>`; see [`docs/PUBLICATION.md`](docs/PUBLICATION.md).
+
+## [0.1.0-public.2] - 2026-11-29
+
+### Changed
+- Document marking decided by the owner (OD-1): every document now carries `Research Demonstrator : Anthony Maregesi Chamba Muganda · MIT licence (see LICENSE) · Not a production wallet.` in place of the interim `DRAFT · UNDER REVIEW`. The licence is unchanged (MIT).
 
 ## [0.1.0-public.1] - 2026-11-29
 

@@ -1,4 +1,4 @@
-# DRAFT · UNDER REVIEW · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE)
+# Research Demonstrator : Anthony Maregesi Chamba Muganda · MIT licence (see LICENSE) · Not a production wallet.
 @FEAT-03
 Feature: Donation log
   Records are written only to erased slots, verified after writing, and the

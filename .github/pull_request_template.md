@@ -1,4 +1,4 @@
-> **DRAFT · UNDER REVIEW** · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE) · Not a production wallet.
+> **Research Demonstrator : Anthony Maregesi Chamba Muganda** · MIT licence (see LICENSE) · Not a production wallet.
 
 <!-- This repository is generated (docs/PUBLICATION.md). Your change is a proposal: the maintainer applies
 it in the source repository and republishes. -->

@@ -1,4 +1,4 @@
-> **DRAFT · UNDER REVIEW** · xPrompts-Wallets research demonstrator · MIT licence (see LICENSE) · Not a production wallet.
+> **Research Demonstrator : Anthony Maregesi Chamba Muganda** · MIT licence (see LICENSE) · Not a production wallet.
 
 # Known limitations and open decisions
 
@@ -21,11 +21,11 @@ as tests that fail on purpose until the limitation is removed.
 | L-08 | Low | The recognition token is not bound to the donor: whoever sends GET_RECOG next receives it, and readiness is lost at reset. | The wrong person can collect recognition. | Open. Product decision on binding the token to a session or donor identifier |
 | L-09 | Low | The toolchain and CI actions are not pinned exactly: binutils comes from the runner's Ubuntu packages, actions are referenced by major tag. | A changed dependency could alter a build or a check. | Accepted for a single-maintainer project. Pin to commit SHAs before accepting outside contributions |
 
-## Open decisions
+## Decisions
 
 | Id | Decision | Options | Recommendation |
 |---|---|---|---|
-| OD-1 | Ownership and document marking | Keep the interim marking; or adopt a final marking | Pending the owner |
+| OD-1 | Ownership and document marking | Keep the interim marking; or adopt a final marking | **Decided 2026-11-29:** stays MIT and personal; every document is marked with the author's name |
 | OD-2 | Target part: MCU, NFC controller, optional secure element | Any Cortex-M4 part with an NFC front end; with or without a crypto accelerator or secure element | Choose by the criteria in ADR-0003: secure element support first |
 | OD-3 | Command framing | Keep the compact framing; or ISO/IEC 7816-4 APDUs under ISO 14443-4 | ISO/IEC 7816-4, so phones and standard readers work |
 | OD-4 | Language boundary | Assembly for protocol, log and drivers; vetted library or hardware for cryptography | As ADR-0001 |
